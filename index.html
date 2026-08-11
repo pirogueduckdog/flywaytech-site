@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flyway Technologies</title>
+<meta name="description" content="Flyway Technologies LLC — independent advisory and technology consulting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #E8E4DA;          /* pale rush */
+    --ink-dim: #9BA093;      /* winter grass */
+    --sky: #14201F;          /* dusk over the marsh */
+    --sky-low: #1C2B28;      /* horizon band */
+    --brass: #C9A24B;        /* band brass */
+    --line: rgba(232,228,218,0.14);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    background: linear-gradient(180deg, var(--sky) 0%, var(--sky) 55%, var(--sky-low) 100%);
+    color: var(--ink);
+    font-family: "Spline Sans Mono", ui-monospace, monospace;
+    font-size: 15px;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    position: relative;
+  }
+
+  /* Signature: the flyway — a migration route arcing across the page */
+  .route {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .route path {
+    fill: none;
+    stroke: var(--brass);
+    stroke-width: 1.25;
+    stroke-dasharray: 2 9;
+    opacity: 0.55;
+  }
+  .route .duck { fill: var(--brass); opacity: 0.9; }
+  .route .duck .far-wing { opacity: 0.55; }
+  @media (prefers-reduced-motion: no-preference) {
+    .route path { animation: drift 60s linear infinite; }
+    @keyframes drift { to { stroke-dashoffset: -220; } }
+  }
+
+  .eyebrow {
+    color: var(--brass);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  h1 {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 8vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.75rem;
+  }
+
+  .lede {
+    color: var(--ink-dim);
+    max-width: 46ch;
+    margin-bottom: 3rem;
+  }
+
+  .contact {
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    align-items: baseline;
+  }
+  .contact .label {
+    color: var(--ink-dim);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .contact a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--brass);
+    padding-bottom: 1px;
+    transition: color 120ms ease;
+  }
+  .contact a:hover { color: var(--brass); }
+  .contact a:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 3px;
+    border-bottom-color: transparent;
+  }
+
+  footer {
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.5rem;
+    color: var(--ink-dim);
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <svg class="route" viewBox="0 0 720 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <!-- Pintail drake, traced to proportion: slim straight bill, small rounded head,
+           long slender neck, deep fusiform body, needle sprig, long pointed wings in upstroke.
+           Drawn level on a 100-unit axis, rotated into a climb at placement. -->
+      <g id="pintail">
+        <!-- far wing (behind body, base tucked under the back) -->
+        <path class="far-wing" d="M 73 30
+          C 66 20 57 7.5 48 -2.5
+          L 44 -6
+          C 45.5 -1 47.5 7 50 13.5
+          C 52.5 20 54.5 25 57 29
+          Z" />
+        <!-- body, head, bill, sprig -->
+        <path d="M 100 33.9
+          C 97.5 33.2 94.5 32.8 92 32.6
+          C 90.6 32.3 89.4 31.4 88.2 30.4
+          C 86.8 29.3 84.8 28.8 83 29
+          C 81.4 29.2 80.2 29.9 79 30.6
+          C 75 31.6 70 30.2 66 29.6
+          C 61 28.8 56 28.2 51.5 28.4
+          C 45.5 28.9 40 30.3 36 31.9
+          C 34 32.7 32.4 33.5 31 34.3
+          L 22 36.2
+          L 2.5 37.6
+          C 1.4 37.7 1.4 38.3 2.5 38.35
+          L 22 38.55
+          L 29.5 39.3
+          C 33.5 40.3 38 41.3 43 42
+          C 48 42.6 53 42.7 58 42
+          C 62.5 41.3 66.5 40.3 69.5 39
+          C 72 37.5 74 36.3 76.2 35.3
+          C 78.2 34.6 80.2 34.3 82.2 34.4
+          C 84.6 34.5 86.8 34.7 89 34.7
+          C 92.5 34.8 96.5 34.5 100 33.9 Z" />
+        <!-- near wing: broad triangular sail from the back, tapering to a swept point -->
+        <path d="M 67 29.8
+          C 57 19.5 47 8 39 1.2
+          L 34 -3.5
+          C 35.5 3 37.5 10 40 16
+          C 42.5 21.5 45 26 48 29.5
+          C 54 30.6 61 30.6 67 29.8 Z" />
+      </g>
+    </defs>
+    <path d="M -40 90 C 180 30, 420 140, 760 60" />
+    <!-- three pintails working down the route -->
+    <use class="duck" href="#pintail" transform="translate(144 48) scale(0.42) rotate(-18 50 25)" />
+    <use class="duck" href="#pintail" transform="translate(349 76) scale(0.52) rotate(-16 50 25)" />
+    <use class="duck" href="#pintail" transform="translate(541 68) scale(0.38) rotate(-20 50 25)" />
+  </svg>
+
+  <p class="eyebrow">Flyway Technologies LLC</p>
+  <h1>Flyway<br>Technologies</h1>
+  <p class="lede">Independent advisory and technology consulting.</p>
+
+  <div class="contact">
+    <span class="label">Contact</span>
+    <a href="mailto:will@flywaytech.com">will@flywaytech.com</a>
+  </div>
+</main>
+<footer>&copy; 2026 Flyway Technologies LLC</footer>
+</body>
+</html>
